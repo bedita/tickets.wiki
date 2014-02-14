@@ -27,14 +27,20 @@ On BEdita server instance add this configuration array to **bedita-app/config/be
 
 ```php
 $config["scmIntegration"] = array (
-        "system" => "svn", // "git" or "svn"
-        // map scm commit user names to BEdita users...
-        "users" => array(
+       // logical reopsitory name, received from hook
+       // svn: svn root folder name, i.e. repo in /var/svn/myrepo => myrepo
+       "<reponame>" => array(
+           // map scm commit user names to BEdita users...
+           "users" => array(
                 "stefano" => "ste",
                 "albert" => "bato",
+           )
+           // Commit Web url - #REV is a placeholder for svn revision or git commit hash
+           "commitUrl" => "http://svn.example.com/reponame/?rev=#REV", 
+       ),
+       "<reponame2>" => array(
+            ....
         ),
-        // SVN Web base url to show commits - revision number should be appended at the end
-        "commitBaseUrl" => "http://svn.example.com/reponame/?rev=",
         // which group should see commits? if empty or not set everybody see
         "groupVisible" => "administrator"
 );
