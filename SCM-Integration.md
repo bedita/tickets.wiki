@@ -17,8 +17,20 @@ To enable SCM integration you need to:
 
 # GIT configuration on server
 
-TODO
-
+On your remote git server you can enable ticket commit notes after **git push** actions.
+ * copy bash script **vendors/git-post-receive-hook.sh** to **.git/hooks/post-receive**
+ * edit **.git/config** on your server and add a new __tickets__ section like:
+```bash
+  [tickets]
+    # url of you BEdita instance, add /tickets/noteHook path
+    url = http://bedita.example.com/tickets/noteHook
+    # BE user and password to save commit notes
+    user = <bedita-user>
+    passwd = <bedita-passwd>
+    # repo logic name, same should be used on BEdita config (avoid '.')
+    repo = <reponame>
+```
+If you have already a post-receive hook enabled you may want to merge your script with ```vendors/git-post-receive-hook.sh``` or launch it from your current script.
 
 ***
 # BEdita configuration
@@ -29,6 +41,7 @@ On BEdita server instance add this configuration array to **bedita-app/config/be
 $config["scmIntegration"] = array (
        // logical reopsitory name, received from hook
        // svn: svn root folder name, i.e. repo in /var/svn/myrepo => myrepo
+       // Avoid '.' in repo name!!
        "<reponame>" => array(
            // map scm commit user names to BEdita users...
            "users" => array(
