@@ -22,7 +22,7 @@ On your remote git server you can enable ticket commit notes after **git push** 
  * edit **.git/config** on your server and add a new __tickets__ section like:
 ```bash
   [tickets]
-    # url of you BEdita instance, add /tickets/noteHook path
+    # url of your BEdita instance, add /tickets/noteHook path
     url = http://bedita.example.com/tickets/noteHook
     # BE user and password to save commit notes
     user = <bedita-user>
