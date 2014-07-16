@@ -38,23 +38,23 @@ If you have already a post-receive hook enabled you may want to merge your scrip
 On BEdita server instance add this configuration array to **bedita-app/config/bedita.cfg.php**:
 
 ```php
-$config["scmIntegration"] = array (
+$config['scmIntegration'] = array (
        // logical reopsitory name, received from hook
        // svn: svn root folder name, i.e. repo in /var/svn/myrepo => myrepo
        // Avoid '.' in repo name!!
-       "<reponame>" => array(
+       '<reponame>' => array(
            // map scm commit user names to BEdita users...
-           "users" => array(
-                "stefano" => "ste",
-                "albert" => "bato",
+           'users' => array(
+                'stefano' => 'ste',
+                'albert' => 'bato',
            )
            // Commit Web url - #REV is a placeholder for svn revision or git commit hash
-           "commitUrl" => "http://svn.example.com/reponame/?rev=#REV", 
+           'commitUrl' => "http://svn.example.com/reponame/?rev=#REV", 
        ),
-       "<reponame2>" => array(
+       '<reponame2>' => array(
             ....
         ),
         // which group should see commits? if empty or not set everybody see
-        "groupVisible" => "administrator"
+        'groupVisible' => 'administrator'
 );
 ```
